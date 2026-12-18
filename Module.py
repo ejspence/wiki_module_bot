@@ -56,6 +56,11 @@ def stack_for(module_data):
         for parent in chain:
             if parent.startswith("gentoo/"):
                 return "StdEnv/" + parent.split("/", 1)[1]
+    full_name = module_data.get("fullName") or ""
+    if full_name.startswith("gentoo/"):
+        # The base gentoo/<version> module itself has no parentAA; its
+        # version names the StdEnv stack it belongs to.
+        return "StdEnv/" + full_name.split("/", 1)[1]
     # nixpkgs/16.09 is shared by StdEnv/2016.4 and StdEnv/2018.3, so it
     # cannot identify a single stack.
     return "-"

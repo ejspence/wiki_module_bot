@@ -34,6 +34,16 @@ class StackForTest(unittest.TestCase):
             "StdEnv/2023",
         )
 
+    def test_gentoo_module_uses_own_version(self):
+        self.assertEqual(
+            stack_for({"fullName": "gentoo/2023"}),
+            "StdEnv/2023",
+        )
+        self.assertEqual(
+            stack_for({"fullName": "gentoo/2026"}),
+            "StdEnv/2026",
+        )
+
     def test_unknown(self):
         self.assertEqual(stack_for({}), "-")
 
